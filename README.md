@@ -96,6 +96,15 @@ In portfolio.html each project is one  <article class="pf" data-c="...">  block.
 data-c takes one or more of: shopify dropshipping ecommerce wordpress funnels marketing social seo
 (the filter buttons use these words).
 
+### Home page service cards ("Our Core Services")
+index.html, the block with  id="services" . There are 8 cards: Shopify Website Design, WordPress Design,
+Social Media Marketing, SEO Optimization, eCommerce Store Setup, eCommerce Marketing Services, Sales Funnel
+Development and Email Marketing. Each card is one  <div class="card">  with a picture, title, text and a
+"Learn More" link. Pictures: images/service-*.jpg (the first four are photos named after the service).
+The rows are centered automatically if you add or remove cards (see the end of css/pages/index.css).
+The page file  dropshipping-marketing.html  is the "eCommerce Marketing Services" page. The file name was kept
+so existing links and Google requests keep working.
+
 ### Partner logos (Home)
 index.html, the block with  id="mtk" . Add or remove the <img> tags. Keep  style="--h:NN"  (logo height).
 
@@ -119,7 +128,7 @@ Every page has, inside its  <head> :
 Other files:  sitemap.xml  lists every page and  robots.txt  points search engines to it.
 
 ### When you change the web address (for example a new domain)
-Replace  https://sheftechofficial.github.io  with the new address in ALL the files (use "Replace in Files"),
+Replace  https://sheftechofficial-six.vercel.app  with the new address in ALL the files (use "Replace in Files"),
 including sitemap.xml and robots.txt. Then submit the new sitemap in Google Search Console.
 
 ### When you edit a page
@@ -127,7 +136,7 @@ Update that page's  <title>,  description  and, if the content changes, the stru
 head. Update the  <lastmod>  date of the page in sitemap.xml.
 
 ### Getting indexed by Google
-1. Go to search.google.com/search-console and add the property  https://sheftechofficial.github.io/ .
+1. Go to search.google.com/search-console and add the property  https://sheftechofficial-six.vercel.app/ .
 2. Verify it (the HTML tag method works: paste the tag Google gives you into the <head> of index.html).
 3. Open Sitemaps, and submit  sitemap.xml .
 4. Keep the business details identical everywhere (name, address, phone) on the website, Google Business

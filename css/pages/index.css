@@ -635,3 +635,30 @@ nav:not(.mm) {
     padding-top: 32px;
   }
 }
+
+/* Home: eight service cards, centered rows on every screen size */
+#services .grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+}
+#services .grid .card {
+  flex: 0 0 calc((100% - 66px) / 4);
+  min-width: 0;
+}
+@media (max-width: 1099px) {
+  #services .grid .card {
+    flex-basis: calc((100% - 44px) / 3);
+  }
+}
+@media (max-width: 780px) {
+  #services .grid .card {
+    flex-basis: calc((100% - 22px) / 2);
+  }
+}
+@media (max-width: 520px) {
+  #services .grid .card {
+    flex-basis: 100%;
+  }
+}

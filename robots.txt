@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sheftechofficial.github.io/sitemap.xml
+Sitemap: https://sheftechofficial-six.vercel.app/sitemap.xml
