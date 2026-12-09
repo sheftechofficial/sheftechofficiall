@@ -662,3 +662,45 @@ nav:not(.mm) {
     flex-basis: 100%;
   }
 }
+
+/* Home: client testimonials, one straight row that slides like a marquee */
+#testimonials .tmq {
+  overflow: hidden;
+  padding: 6px 0 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+#testimonials .ttk {
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+  width: max-content;
+  padding-right: 22px;
+  animation: tms 75s linear infinite;
+}
+#testimonials .tmq:hover .ttk {
+  animation-play-state: paused;
+}
+#testimonials .ttk .card {
+  flex: 0 0 340px;
+  min-width: 0;
+}
+@keyframes tms {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 600px) {
+  #testimonials .ttk .card {
+    flex-basis: 290px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #testimonials .tmq {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  #testimonials .ttk {
+    animation: none;
+  }
+}

@@ -38,6 +38,7 @@ No framework, no build step, no database. Open any page in a browser, or host th
                                     2 WhatsApp chat       6 Home partner-logo marquee
                                     3 Contact form        7 Portfolio filters
                                     4 Service request     8 Portfolio enlarge picture
+                                    pop-up                9 Home testimonials marquee
                                     pop-up
                                     Each block only runs on the pages that contain its elements.
     images/                         All pictures (logo, banners, team, clients, portfolio)
@@ -104,6 +105,18 @@ Development and Email Marketing. Each card is one  <div class="card">  with a pi
 The rows are centered automatically if you add or remove cards (see the end of css/pages/index.css).
 The page file  dropshipping-marketing.html  is the "eCommerce Marketing Services" page. The file name was kept
 so existing links and Google requests keep working.
+
+### Client testimonials (Home, "What Our Clients Say")
+index.html, the block with  id="testimonials" . All 9 testimonials sit in one row (  <div class="ttk" id="ttk">  )
+that slides from right to left like a marquee. The row pauses when the mouse is over it, and visitors who
+prefer reduced motion get a normal row they can scroll by hand. Each testimonial is one  <div class="card">
+with a round picture or initials, the name, a short line about the client and the quote.
+- To change a testimonial, edit its quote and name. To add one, copy a card and paste it in the row.
+  The sliding speed adjusts itself. The scrolling copies are created by js/script.js block 9, so do not
+  copy cards twice by hand.
+- Use only real testimonials that clients have agreed to share. Replace the cards marked with the comment
+  "draft wording" (cards 4 to 9) with the clients' own words and, if possible, their photos.
+- Speed: change  75s  in  animation: tms 75s  at the end of css/pages/index.css (bigger number = slower).
 
 ### Partner logos (Home)
 index.html, the block with  id="mtk" . Add or remove the <img> tags. Keep  style="--h:NN"  (logo height).

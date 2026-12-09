@@ -354,3 +354,34 @@
     if (e.key === "Escape") close();
   });
 })();
+
+/* ===== 9. Home page: client testimonials, one row that slides like a marquee ===== */
+(function () {
+  var t = document.getElementById("ttk");
+  if (!t) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var kids = Array.prototype.slice.call(t.children);
+  function build() {
+    while (t.children.length > kids.length) t.removeChild(t.lastChild);
+    var gap = parseFloat(getComputedStyle(t).columnGap) || 22,
+      setW = 0;
+    kids.forEach(function (k) {
+      setW += k.getBoundingClientRect().width + gap;
+    });
+    var sets = Math.max(1, Math.ceil(window.innerWidth / setW));
+    for (var i = 1; i < sets * 2; i++) {
+      kids.forEach(function (k) {
+        var c = k.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        t.appendChild(c);
+      });
+    }
+  }
+  if (document.readyState === "complete") build();
+  else window.addEventListener("load", build);
+  var rt;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(build, 250);
+  });
+})();
