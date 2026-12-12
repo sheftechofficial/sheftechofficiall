@@ -118,6 +118,14 @@ with a round picture or initials, the name, a short line about the client and th
   "draft wording" (cards 4 to 9) with the clients' own words and, if possible, their photos.
 - Speed: change  75s  in  animation: tms 75s  at the end of css/pages/index.css (bigger number = slower).
 
+### Extra text on the service pages and the footer links (helps Google index every page)
+- Each service page has a text block after the packages,  <section class="si" id="about-service"> : "Is ... right
+  for you?", the four-step process and three common questions, followed by  "Explore related services"  links.
+  Edit the wording directly in the page. The styles are in css/style.css (search for  .si ).
+- services.html has a similar block,  id="how-we-work" , before the call-to-action.
+- Every footer has an "Our Services" column linking to all nine service pages. When you add a service page,
+  add it to that column on EVERY page (search for  <h4>Our Services</h4> ), to the menus, and to sitemap.xml.
+
 ### Partner logos (Home)
 index.html, the block with  id="mtk" . Add or remove the <img> tags. Keep  style="--h:NN"  (logo height).
 

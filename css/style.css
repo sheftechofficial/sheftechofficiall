@@ -320,3 +320,35 @@ nav:not(.mm) a {
   text-align: center;
   margin-top: 10px;
 }
+
+/* Extra page content: "Is it right for you", process steps, questions, related services */
+@media (min-width: 861px) and (max-width: 1100px) {
+  footer .fg { grid-template-columns: 1fr 1fr; }
+}
+.si { padding: 70px 0; }
+.si-grid { display: grid; gap: 48px; grid-template-columns: 1.15fr 1fr; align-items: start; }
+.si h2 { font-size: 26px; margin: 0 0 14px; color: var(--navy); }
+.si h3 { font-size: 19px; margin: 26px 0 14px; }
+.si p { color: var(--mute); line-height: 1.75; margin: 0 0 14px; }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding: 2px 0 16px 48px; color: var(--mute); line-height: 1.65; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.steps b { color: var(--ink); }
+.si details { background: var(--alt); border-radius: 12px; margin-bottom: 12px; }
+.si summary { list-style: none; cursor: pointer; padding: 18px 20px; display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+.si summary::-webkit-details-marker { display: none; }
+.si summary b { color: var(--hi); font-size: 22px; line-height: 1; transition: transform 0.2s; }
+.si details[open] summary b { transform: rotate(45deg); }
+.si details p { margin: 0; padding: 0 20px 18px; }
+.rel { padding: 56px 0; }
+.rel h2 { text-align: center; font-size: 26px; margin: 0 0 22px; color: var(--navy); }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.chips a { background: var(--card); border: 1px solid var(--line, #d9dee7); border-radius: 999px; padding: 10px 20px; font-weight: 600; font-size: 15px; }
+.chips a:hover { border-color: var(--brand); color: var(--brand); }
+@media (max-width: 860px) {
+  .si { padding: 52px 0; }
+  .si-grid { grid-template-columns: 1fr; gap: 34px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .si h2, :root:not([data-theme="light"]) .rel h2 { color: #eef1f7; }
+}
