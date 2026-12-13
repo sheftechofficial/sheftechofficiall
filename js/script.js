@@ -1,3 +1,9 @@
+/* Send visitors on the GitHub Pages address to the Vercel site.
+   It only runs on github.io, so the Vercel site never redirects to itself. */
+if (location.hostname === "sheftechofficial.github.io") {
+  location.replace("https://sheftechofficial-six.vercel.app" + location.pathname + location.search + location.hash);
+}
+
 /* Sheftechofficial - site scripts.
    One file for the whole website. Each block below only runs on pages that contain its elements. */
 
