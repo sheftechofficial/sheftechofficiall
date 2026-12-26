@@ -704,3 +704,133 @@ nav:not(.mm) {
     animation: none;
   }
 }
+
+/* Home: video review card inside the sliding testimonials row */
+#testimonials .ttk {
+  align-items: center;
+}
+#testimonials .ttk .card:not(.vcard) {
+  min-height: 280px;
+}
+#testimonials .ttk .vcard {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.vbox {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #0b1a2b;
+}
+.vbox video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vplay {
+  text-align: left;
+  position: absolute;
+  inset: 0;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #fff;
+  font: inherit;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 35%, rgba(2, 30, 55, 0.6));
+}
+.vplay .pb {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--brand);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s;
+}
+.vplay .pb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  opacity: 0;
+  animation: vpulse 2.4s ease-out infinite;
+}
+.vplay:hover .pb,
+.vplay:focus-visible .pb {
+  transform: scale(1.08);
+}
+.vplay:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+.vplay .pb svg {
+  width: 32px;
+  height: 32px;
+  fill: #fff;
+  margin-left: 4px;
+}
+
+.vbadge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  background: rgba(2, 60, 106, 0.92);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 13px;
+  border-radius: 999px;
+}
+.vbox.on .vplay,
+.vbox.on .vbadge {
+  display: none;
+}
+#testimonials .tmq.vplaying .ttk {
+  animation-play-state: paused;
+}
+@keyframes vpulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vplay .pb::after {
+    animation: none;
+  }
+}
+
+.vcap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 70px 22px 22px;
+  background: linear-gradient(180deg, rgba(2, 30, 55, 0), rgba(2, 30, 55, 0.9));
+}
+.vcap b {
+  display: block;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.vcap small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: #ffd9b0;
+}
+.vcap .vq {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e6eef7;
+}

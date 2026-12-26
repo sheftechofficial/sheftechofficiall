@@ -42,6 +42,7 @@ No framework, no build step, no database. Open any page in a browser, or host th
                                     pop-up
                                     Each block only runs on the pages that contain its elements.
     images/                         All pictures (logo, banners, team, clients, portfolio)
+    videos/                         The client video review (client-video-review.mp4)
     favicon.ico, favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png,
     android-chrome-192x192.png, android-chrome-512x512.png, site.webmanifest
                                     Browser tab icon and phone home-screen icons
@@ -125,6 +126,18 @@ with a round picture or initials, the name, a short line about the client and th
 - services.html has a similar block,  id="how-we-work" , before the call-to-action.
 - Every footer has an "Our Services" column linking to all nine service pages. When you add a service page,
   add it to that column on EVERY page (search for  <h4>Our Services</h4> ), to the menus, and to sitemap.xml.
+
+### Client video review (first card in the testimonials row)
+index.html, the first card in  <div class="ttk" id="ttk"> , class  vcard . The video is  videos/client-video-review.mp4
+(H.264 video and AAC sound, 360 x 450, about 68 seconds, 5 MB) and its cover picture is
+images/client-video-poster.jpg . Visitors press the play button on the card to watch and listen. The sliding row
+pauses while the video plays and starts again when it stops (js/script.js block 10).
+- To change the caption, edit the text inside  <span class="vcap"> .
+- To use a new video: save it as videos/client-video-review.mp4 (keep the file under 25 MB so GitHub accepts it),
+  and replace the cover picture with a frame from it. A good web setting with ffmpeg:
+  ffmpeg -i input.mp4 -vf "crop=360:450" -c:v libx264 -b:v 520k -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k output.mp4
+  (crop so the video is 4:5, which matches the card; the crop numbers depend on your video).
+- Only upload videos of clients who agreed to be shown.
 
 ### Partner logos (Home)
 index.html, the block with  id="mtk" . Add or remove the <img> tags. Keep  style="--h:NN"  (logo height).
